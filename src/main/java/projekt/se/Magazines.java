@@ -1,4 +1,6 @@
-    package projekt.se;
+   //Klass för tidningarna 
+   
+   package projekt.se;
     
     public class Magazines extends Publications {
     protected int issueNumber;

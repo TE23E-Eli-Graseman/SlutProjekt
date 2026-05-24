@@ -1,6 +1,6 @@
-/**
- * Eli Graseman - Huvudprogram för bibliotekssystemet LibSys
- */
+
+  //Eli Graseman program för bibliotekssystemet
+ 
 package projekt.se;
 
 
@@ -32,7 +32,7 @@ public class Main {
                 System.out.println("Det där var inte en siffra va...");
                 continue;
             }
-// Smidigit sätt istället för massa if satser fixat alternativen
+            // Smidigit sätt istället för massa if satser fixat alternativen
             switch (val) {
                 case 1 -> fetchBooks();
                 case 2 -> fetchMagazines();
@@ -44,14 +44,14 @@ public class Main {
             }
         }
     }
-
+    // Meny
     static void printMenu() {
         System.out.println("vad vill du göra?");
         System.out.println("1. Hämta böcker från servern");
-        System.out.println("2. Hämta tidningar från servern");
+        System.out.println("2. Hämta magaizine från servern");
         System.out.println("3. Visa det vi har hämtat");
         System.out.println("4. Lägg till en egen bok");
-        System.out.println("5. Lägg till en egen tidning");
+        System.out.println("5. Lägg till ett eget magazine");
         System.out.println("6. Avsluta");
         System.out.print("Ditt val: ");
     }
@@ -73,7 +73,7 @@ public class Main {
     }
 
     static void fetchMagazines() {
-        System.out.println("Hämtar tidningar...");
+        System.out.println("Hämtar magazines...");
         try {
             String json = Unirest.get(BASE_URL + "/magazines")
                     .asString()
@@ -81,11 +81,13 @@ public class Main {
             Gson gson = new Gson();
             Type listType = new TypeToken<ArrayList<Magazines>>(){}.getType();
             magazineList = gson.fromJson(json, listType);
-            System.out.println("Klart! Hittade " + magazineList.size() + " tidningar");
+            System.out.println("Klart! Hittade " + magazineList.size() + " magazines");
         } catch (Exception e) {
             System.out.println("Något gick fel: " + e.getMessage());
         }
     }
+
+    // Skriver ut alla böcker och tidningar i listorna
 
     static void printAll() {
         if (bookList.isEmpty() && magazineList.isEmpty()) {
@@ -101,6 +103,8 @@ public class Main {
             System.out.println(m);
         }
     }
+
+    // Lägga till böcker och magazines 
 
     static void addBook() {
         System.out.println("Okej, fyll i info om boken:");
@@ -136,7 +140,7 @@ public class Main {
             magazineList.add(mag);
             System.out.println("Nice, tidningen är tillagd!");
         } catch (NumberFormatException e) {
-            System.out.println("Det där var inte ett nummer...");
+            System.out.println("Det där var inte ett nummer..");
         }
     }
 }
